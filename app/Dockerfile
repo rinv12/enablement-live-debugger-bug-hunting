@@ -1,4 +1,4 @@
-FROM eclipse-temurin:8-jdk as build
+FROM openjdk:8-jdk as build
 
 RUN mkdir -p /app
 WORKDIR /app
@@ -8,16 +8,16 @@ RUN ./gradlew -i bootJar
 
 # ---------------------------------------------------------- #
 
-FROM eclipse-temurin:8-jdk as release
+FROM openjdk:8-jdk as release
 
 # Update <environmentURL> below.
 # environmentURL=mss33078.dev.dynatracelabs.com
 # TECHNOLOGY=java
 #COPY --from=<environmentURL>/linux/oneagent-codemodules:java / /
 #ENV LD_PRELOAD /opt/dynatrace/oneagent/agent/lib64/liboneagentproc.so
-
-#ENV DT_LIVEDEBUGGER_REMOTE_ORIGIN=https://github.com/dynatrace-ace/enablement-live-debugger-bug-hunting.git
-#ENV DT_LIVEDEBUGGER_COMMIT=main
+#ENV DT_LIVEDEBUGGER_LABELS=app:josh
+ENV DT_LIVEDEBUGGER_REMOTE_ORIGIN=https://byc9645h.sprint.apps.dynatracelabs.com/
+ENV DT_LIVEDEBUGGER_COMMIT=test
 
 RUN mkdir -p /app
 # Copy the jar image (which already include resoures)
